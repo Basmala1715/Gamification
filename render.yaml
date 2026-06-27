@@ -1,0 +1,21 @@
+# Render Blueprint — lets you deploy this service with one click via
+# "New +" → "Blueprint" in the Render dashboard, instead of configuring
+# build/start commands by hand.
+#
+# After connecting your repo, Render reads this file automatically.
+# You'll still need to fill in the secret env vars in the dashboard
+# (Render never reads secret values from this file, only their names).
+services:
+  - type: web
+    name: alexandria-trivia-game-api
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: GROQ_API_KEY
+        sync: false
+      - key: FIREBASE_CREDENTIALS_JSON
+        sync: false
+      - key: PYTHON_VERSION
+        value: "3.12.0"
